@@ -398,6 +398,8 @@ export interface TrackingAuth {
   accessToken?: string | null;
   /** Credenciado logado no portal */
   credenciadoToken?: string | null;
+  /** Devolve só a situação e os horários (robô de atendimento) */
+  resumo?: boolean;
 }
 
 export async function fetchRemovalTracking(protocol: string, verifier: string, auth: TrackingAuth = {}): Promise<NormalizedTracking> {
@@ -420,7 +422,8 @@ export async function fetchRemovalTracking(protocol: string, verifier: string, a
     cpf: verifierDigits.length >= 11 ? verifierDigits : '',
     ...(auth.codigo ? { codigo: normalizeDigits(auth.codigo) } : {}),
     ...(auth.accessToken ? { accessToken: auth.accessToken } : {}),
-    ...(auth.credenciadoToken ? { credenciadoToken: auth.credenciadoToken } : {})
+    ...(auth.credenciadoToken ? { credenciadoToken: auth.credenciadoToken } : {}),
+    ...(auth.resumo ? { resumo: true } : {})
   });
 
   if (res?.requires_code) {

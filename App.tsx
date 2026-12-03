@@ -14,6 +14,7 @@ import AccreditedArea from './pages/AccreditedArea';
 import ClientAccount from './pages/ClientAccount';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import ChatBot from './components/ChatBot';
 import ScheduleModal from './components/ScheduleModal';
 import { RequestFormMode } from './components/UnifiedRequestForm';
 
@@ -171,6 +172,7 @@ const App: React.FC = () => {
 
       <Footer navigate={navigate} />
       <WhatsAppButton />
+      <ChatBot onNavigate={navigate} onOpenRequestModal={openUnifiedModal} />
       <ScheduleModal
         isOpen={isQuickModalOpen}
         onClose={() => setIsQuickModalOpen(false)}
