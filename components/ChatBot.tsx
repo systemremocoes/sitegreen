@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Bot, Loader2, Lock, Send, X } from 'lucide-react';
+import { Loader2, Lock, Send, X } from 'lucide-react';
 import { Page } from '../App';
 import { RequestFormMode } from './UnifiedRequestForm';
 import { ChatAction, ChatReply, MAX_MESSAGE, maskPersonalData, replyTo, WELCOME } from '../lib/chatbot';
@@ -205,9 +205,9 @@ const ChatBot: React.FC<ChatBotProps> = ({ onNavigate, onOpenRequestModal }) => 
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Abrir o assistente virtual"
-        className="fixed bottom-6 right-6 z-[60] w-16 h-16 rounded-full border-2 border-white bg-[#0a2619] hover:bg-emerald-900 text-white flex items-center justify-center shadow-2xl transition-colors"
+        className="fixed bottom-6 right-6 z-[60] w-[72px] h-[72px] rounded-full border-[3px] border-white bg-emerald-200 ring-2 ring-emerald-600 hover:ring-4 shadow-2xl transition-shadow"
       >
-        <Bot size={32} />
+        <img src="/atendente.svg" alt="" className="w-full h-full rounded-full" />
       </button>
     );
   }
@@ -219,7 +219,7 @@ const ChatBot: React.FC<ChatBotProps> = ({ onNavigate, onOpenRequestModal }) => 
       className="fixed z-[70] inset-x-3 bottom-3 sm:left-auto sm:right-6 sm:bottom-6 sm:w-[380px] h-[560px] max-h-[calc(100dvh-1.5rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fadeIn"
     >
       <header className="bg-[#0a2619] text-white px-4 py-3 flex items-center gap-3 shrink-0">
-        <Bot size={24} className="text-emerald-400 shrink-0" />
+        <img src="/atendente.svg" alt="" className="w-10 h-10 rounded-full shrink-0" />
         <div className="flex-1 min-w-0">
           <p className="font-bold text-sm">Assistente Green</p>
           <p className="text-xs text-emerald-100/80">Atendimento automático</p>
