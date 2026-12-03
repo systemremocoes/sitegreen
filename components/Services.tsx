@@ -16,6 +16,7 @@ import SectionTitle from './SectionTitle';
 
 interface ServicesProps {
   onNavigate: (page: Page, serviceId?: string) => void;
+  onOpenRequestModal: () => void;
 }
 
 const services: Array<{ title: string; desc: string; icon: LucideIcon; id?: string }> = [
@@ -32,7 +33,7 @@ const services: Array<{ title: string; desc: string; icon: LucideIcon; id?: stri
 const cardClass =
   'group flex flex-col items-center text-center bg-white rounded-2xl px-3 py-6 md:px-5 md:py-8 border border-slate-100 shadow-[0_4px_20px_rgba(0,59,38,0.08)] hover:shadow-[0_8px_28px_rgba(0,59,38,0.16)] hover:border-emerald-300 transition-all';
 
-const Services: React.FC<ServicesProps> = ({ onNavigate }) => (
+const Services: React.FC<ServicesProps> = ({ onNavigate, onOpenRequestModal }) => (
   <div className="py-16 bg-white">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9">
@@ -46,24 +47,18 @@ const Services: React.FC<ServicesProps> = ({ onNavigate }) => (
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-        {services.map(({ title, desc, icon: Icon, id }) => {
-          const content = (
-            <>
-              <Icon size={46} strokeWidth={1.8} className="text-[#0b8a47] mb-4 group-hover:scale-110 transition-transform" aria-hidden="true" />
-              <span className="font-display font-bold text-sm md:text-lg leading-tight text-[#003b26] mb-2">{title}</span>
-              <span className="text-xs md:text-sm text-slate-600 leading-relaxed max-w-[200px]">{desc}</span>
-            </>
-          );
-          return id ? (
-            <button key={title} type="button" onClick={() => onNavigate('service-detail', id)} className={cardClass}>
-              {content}
-            </button>
-          ) : (
-            <a key={title} href="tel:1937923947" className={cardClass}>
-              {content}
-            </a>
-          );
-        })}
+        {services.map(({ title, desc, icon: Icon, id }) => (
+          <button
+            key={title}
+            type="button"
+            onClick={() => (id ? onNavigate('service-detail', id) : onOpenRequestModal())}
+            className={cardClass}
+          >
+            <Icon size={46} strokeWidth={1.8} className="text-[#0b8a47] mb-4 group-hover:scale-110 transition-transform" aria-hidden="true" />
+            <span className="font-display font-bold text-sm md:text-lg leading-tight text-[#003b26] mb-2">{title}</span>
+            <span className="text-xs md:text-sm text-slate-600 leading-relaxed max-w-[200px]">{desc}</span>
+          </button>
+        ))}
       </div>
     </div>
   </div>

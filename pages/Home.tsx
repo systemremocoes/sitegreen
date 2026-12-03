@@ -18,7 +18,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onOpenRequestModal }) => {
     <>
       <Hero onNavigate={onNavigate} onOpenRequestModal={onOpenRequestModal} />
       <section id="servicos">
-        <Services onNavigate={onNavigate} />
+        <Services onNavigate={onNavigate} onOpenRequestModal={onOpenRequestModal} />
       </section>
       <section id="planos">
         <PlansPromo onNavigate={onNavigate} />
