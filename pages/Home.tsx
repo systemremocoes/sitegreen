@@ -1,6 +1,5 @@
 import React from 'react';
 import Hero from '../components/Hero';
-import Contact from '../components/Contact';
 import Services from '../components/Services';
 import PlansPromo from '../components/PlansPromo';
 import Differentials from '../components/Differentials';
@@ -18,9 +17,6 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onOpenRequestModal }) => {
   return (
     <>
       <Hero onNavigate={onNavigate} onOpenRequestModal={onOpenRequestModal} />
-      <section id="contato" className="bg-emerald-50/70">
-        <Contact onOpenRequestModal={onOpenRequestModal} />
-      </section>
       <section id="servicos">
         <Services onNavigate={onNavigate} />
       </section>
