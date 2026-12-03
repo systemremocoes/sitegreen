@@ -6,7 +6,6 @@ import PlansPromo from '../components/PlansPromo';
 import Differentials from '../components/Differentials';
 import Partners from '../components/Partners';
 import Regions from '../components/Regions';
-import Testimonials from '../components/Testimonials';
 import HomePopup from '../components/HomePopup';
 import { Page } from '../App';
 
@@ -31,14 +30,11 @@ const Home: React.FC<HomeProps> = ({ onNavigate, onOpenRequestModal }) => {
       <section id="diferenciais">
         <Differentials />
       </section>
-      <section id="convenios">
-        <Partners />
-      </section>
-      <section id="regioes" className="bg-emerald-50">
+      <section id="regioes">
         <Regions onOpenRequestModal={onOpenRequestModal} />
       </section>
-      <section id="depoimentos">
-        <Testimonials />
+      <section id="convenios">
+        <Partners />
       </section>
       <HomePopup onOpenRequestModal={onOpenRequestModal} />
     </>

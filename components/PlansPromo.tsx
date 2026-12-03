@@ -15,9 +15,9 @@ const PlansPromo: React.FC<PlansPromoProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <section className="py-16 bg-white relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-br from-[#0a2619] via-[#0d3322] to-[#0a2619] rounded-2xl p-7 md:p-10 text-white shadow-xl relative overflow-hidden border border-emerald-500/20">
+    <section className="pb-8 bg-white relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-gradient-to-br from-[#005a32] to-[#00351f] rounded-3xl p-7 md:p-10 text-white shadow-xl relative overflow-hidden border border-emerald-500/20">
           <div className="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
