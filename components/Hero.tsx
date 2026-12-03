@@ -1,6 +1,5 @@
-
 import React from 'react';
-import { Phone, MessageCircle, Activity, CalendarClock } from 'lucide-react';
+import { Phone, Activity, CalendarClock } from 'lucide-react';
 import { Page } from '../App';
 
 interface HeroProps {
@@ -10,137 +9,126 @@ interface HeroProps {
 
 const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenRequestModal }) => {
   return (
-    <div className="relative min-h-screen flex items-center overflow-hidden bg-[#0a2619]">
-      {/* Elementos Decorativos de Ondas (Top Left - Estilo da Marca) */}
-      <div className="absolute top-0 left-0 w-96 h-96 opacity-10 pointer-events-none transform -translate-x-1/4 -translate-y-1/4">
-        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-          <path fill="none" stroke="#10b981" strokeWidth="2" d="M0,100 C20,80 40,120 60,100 S100,80 120,100 S160,120 200,100" />
-          <path fill="none" stroke="#10b981" strokeWidth="2" d="M0,110 C20,90 40,130 60,110 S100,90 120,110 S160,130 200,110" />
-          <path fill="none" stroke="#10b981" strokeWidth="2" d="M0,120 C20,100 40,140 60,120 S100,100 120,120 S160,140 200,120" />
-        </svg>
-      </div>
+    <div className="relative overflow-hidden bg-white lg:min-h-[max(100vh,53vw)] flex items-start lg:items-center">
+      {/* Ambulância e ondas da base: mesmas coordenadas, para o encaixe valer em qualquer largura */}
+      <svg
+        role="img"
+        aria-label="Ambulância Green Emergências Médicas"
+        viewBox="0 160 1487 840"
+        className="absolute bottom-0 right-0 w-[170%] lg:w-full max-w-none pointer-events-none"
+      >
+        <defs>
+          <linearGradient id="heroFadeX" x1="0" x2="1">
+            <stop offset="0" stopColor="#000" />
+            <stop offset="0.2" stopColor="#fff" />
+          </linearGradient>
+          <linearGradient id="heroFadeY" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0.02" stopColor="#000" />
+            <stop offset="0.16" stopColor="#000" stopOpacity="0" />
+          </linearGradient>
+          <mask id="heroMask">
+            <rect x="875" y="150" width="612" height="780" fill="url(#heroFadeX)" />
+            <rect x="875" y="150" width="612" height="780" fill="url(#heroFadeY)" />
+          </mask>
+          <linearGradient id="heroPale" x1="0" x2="1">
+            <stop offset="0" stopColor="#8fd3ab" />
+            <stop offset="0.45" stopColor="#c9ead6" />
+            <stop offset="1" stopColor="#7cc29b" />
+          </linearGradient>
+          <linearGradient id="heroGreen" x1="0" x2="1">
+            <stop offset="0" stopColor="#2fae66" />
+            <stop offset="0.4" stopColor="#0b8a47" />
+            <stop offset="1" stopColor="#007a3d" />
+          </linearGradient>
+          <linearGradient id="heroDark" x1="0" x2="1">
+            <stop offset="0" stopColor="#003d26" />
+            <stop offset="1" stopColor="#00592f" />
+          </linearGradient>
+        </defs>
+        <image href="/hero-ambulancia.jpg" x="875" y="150" width="614" height="780" preserveAspectRatio="none" mask="url(#heroMask)" />
+        <path d="M0,560 C30,760 130,960 600,950 C830,945 990,930 1110,896 C1240,850 1320,745 1487,710 V1000 H0 Z" fill="url(#heroPale)" />
+        <path d="M0,690 C70,850 240,980 640,978 C900,976 1040,940 1180,878 C1300,820 1400,778 1487,762 V1000 H0 Z" fill="url(#heroGreen)" />
+        <path d="M0,810 C130,930 330,990 700,992 C1050,994 1220,925 1487,900 V1001 H0 Z" fill="url(#heroDark)" />
+      </svg>
 
-      {/* Fundo Curvado Branco */}
-      <div className="absolute inset-0 z-0">
-        <svg
-          className="absolute left-0 top-0 h-full w-full"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M0,0 L100,0 C95,30 60,80 20,100 L0,100 Z"
-            fill="white"
-          />
-        </svg>
-      </div>
+      {/* Ondas do topo */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1487 290"
+        className="absolute top-0 right-0 w-[200%] lg:w-full max-w-none pointer-events-none"
+      >
+        <defs>
+          <linearGradient id="heroTop" x1="0" x2="1">
+            <stop offset="0" stopColor="#86cfa5" stopOpacity="0" />
+            <stop offset="0.45" stopColor="#7acca0" stopOpacity="0.7" />
+            <stop offset="1" stopColor="#a7dcbd" stopOpacity="0.5" />
+          </linearGradient>
+          <linearGradient id="heroLines" gradientUnits="userSpaceOnUse" x1="560" x2="1400" y1="0" y2="0">
+            <stop offset="0" stopColor="#2f9e63" stopOpacity="0" />
+            <stop offset="0.35" stopColor="#2f9e63" />
+            <stop offset="1" stopColor="#2f9e63" stopOpacity="0.4" />
+          </linearGradient>
+          <linearGradient id="heroLinesLeft" gradientUnits="userSpaceOnUse" x1="0" x2="140" y1="0" y2="0">
+            <stop offset="0" stopColor="#2f9e63" />
+            <stop offset="1" stopColor="#2f9e63" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M420,40 C600,20 700,92 850,88 C1020,84 1110,14 1340,0 H560 Z" fill="url(#heroTop)" />
+        <path d="M640,0 C760,70 900,70 1080,0 Z" fill="#3fa56d" opacity="0.2" />
+        <g fill="none" strokeWidth="1">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <path
+              key={i}
+              stroke="url(#heroLines)"
+              opacity={0.2 + i * 0.1}
+              d={`M560,${50 + i * 4} C700,${62 + i * 8} 780,${105 + i * 10} 900,${98 + i * 11} C1040,${88 + i * 10} 1130,${20 + i * 8} ${1345 + i * 14},0`}
+            />
+          ))}
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <path key={`e${i}`} stroke="url(#heroLinesLeft)" opacity={0.2 + i * 0.08} d={`M0,${245 + i * 7} C30,${215 + i * 5} 70,${190 + i * 3} 150,${178 + i * 2}`} />
+          ))}
+        </g>
+      </svg>
 
-      <div className="relative z-10 max-w-7xl mx-auto lg:ml-16 lg:mr-auto px-4 sm:px-6 lg:px-8 py-20 pt-28 lg:py-32 flex flex-col lg:flex-row items-center gap-12">
-        <div className="w-full lg:w-1/2">
-          <div className="inline-flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 px-3.5 py-1.5 rounded-full mb-6">
-            <Activity size={15} className="text-emerald-600" />
-            <span className="text-xs font-bold uppercase tracking-wider">Excelência em Remoções e Emergências</span>
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-[5.2vw] pt-32 pb-[88vw] sm:pb-[76vw] lg:pt-32 lg:pb-[9vw]">
+        <div className="max-w-xl lg:max-w-[54vw]">
+          <div className="inline-flex items-center gap-2.5 bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-2 rounded-full mb-5">
+            <Activity size={18} className="shrink-0" />
+            <span className="text-[11px] sm:text-sm font-semibold uppercase tracking-wide">Excelência em Remoções e Emergências</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight mb-5 tracking-tight text-[#0a2619]">
-            Sua Vida em{' '}
-            <span className="text-emerald-600 block mt-1">
+          <h1 className="text-[clamp(2.4rem,5.2vw,6rem)] font-extrabold leading-[1.04] mb-5 tracking-tight text-[#003b26]">
+            Sua Vida em
+            <span className="block bg-gradient-to-r from-[#00833f] to-[#06a552] bg-clip-text text-transparent pb-[0.12em]">
               Primeiro Lugar.
             </span>
           </h1>
 
-          <p className="text-base md:text-lg text-[#0a2619]/80 mb-8 leading-relaxed font-medium max-w-xl">
+          <p className="text-base lg:text-[clamp(1.05rem,1.45vw,1.6rem)] text-[#0f3a29] mb-7 leading-relaxed max-w-xl lg:max-w-[44vw]">
             Segurança, conforto e agilidade no transporte de pacientes.
             Frota moderna de UTI e Suporte Básico com equipe especializada para atender Limeira e região com excelência.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 mb-12 whitespace-nowrap">
+          <div className="flex flex-col sm:flex-row gap-4 whitespace-nowrap">
             <a
               href="tel:1937923947"
-              className="flex items-center justify-center space-x-2.5 bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3.5 rounded-xl text-base font-bold transition-all shadow-lg shadow-emerald-900/25 group"
+              className="flex items-center justify-center gap-3 bg-gradient-to-b from-[#06914a] to-[#00753a] hover:to-[#005f2f] text-white px-8 py-4 rounded-2xl text-lg font-semibold transition-colors shadow-lg shadow-emerald-900/20"
             >
-              <Phone size={20} className="flex-shrink-0" />
+              <Phone size={22} fill="currentColor" strokeWidth={0} className="shrink-0" />
               <span>(19) 3792-3947</span>
             </a>
 
             {(onOpenRequestModal || onNavigate) && (
               <button
                 onClick={() => (onOpenRequestModal ? onOpenRequestModal() : onNavigate?.('schedule'))}
-                className="flex items-center justify-center space-x-2.5 bg-white hover:bg-emerald-50 text-[#0a2619] px-6 py-3.5 rounded-xl text-base font-bold transition-all shadow-md border border-emerald-100"
+                className="flex items-center justify-center gap-3 bg-white hover:bg-emerald-50 text-[#003b26] px-8 py-4 rounded-2xl text-lg font-semibold transition-colors shadow-lg shadow-emerald-900/10 border border-emerald-100"
               >
-                <CalendarClock size={20} className="text-emerald-600 flex-shrink-0" />
+                <CalendarClock size={22} className="text-emerald-600 shrink-0" />
                 <span>Solicitar Remoção</span>
               </button>
             )}
           </div>
-
-          {/* Seção de Status com 4 colunas */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="flex flex-col border-l-4 border-emerald-500 pl-3 bg-white/90 backdrop-blur-md p-2.5 rounded-r-xl shadow-sm">
-              <span className="text-xl md:text-2xl font-extrabold text-[#0a2619]">24h</span>
-              <span className="text-[11px] uppercase font-bold text-emerald-700 tracking-wide">Atendimento</span>
-            </div>
-            <div className="flex flex-col border-l-4 border-emerald-500 pl-3 bg-white/90 backdrop-blur-md p-2.5 rounded-r-xl shadow-sm">
-              <span className="text-xl md:text-2xl font-extrabold text-[#0a2619]">UTI</span>
-              <span className="text-[11px] uppercase font-bold text-emerald-700 tracking-wide">Suporte Avançado</span>
-            </div>
-            <div className="flex flex-col border-l-4 border-emerald-500 pl-3 bg-white/90 backdrop-blur-md p-2.5 rounded-r-xl shadow-sm">
-              <span className="text-xl md:text-2xl font-extrabold text-[#0a2619]">BÁSICA</span>
-              <span className="text-[11px] uppercase font-bold text-emerald-700 tracking-wide">Remoção Segura</span>
-            </div>
-            <div className="flex flex-col border-l-4 border-emerald-500 pl-3 bg-white/90 backdrop-blur-md p-2.5 rounded-r-xl shadow-sm">
-              <span className="text-xl md:text-2xl font-extrabold text-[#0a2619]">BASE</span>
-              <span className="text-[11px] uppercase font-bold text-emerald-700 tracking-wide">Limeira - SP</span>
-            </div>
-          </div>
         </div>
-
-        {/* Elemento Visual para preencher o espaço à direita */}
-        <div className="hidden lg:flex w-1/2 justify-center items-center relative">
-          <div className="relative">
-            {/* Card Flutuante de Tempo de Resposta */}
-            <div className="absolute -top-12 -left-12 bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-2xl border border-emerald-100 z-20 transition-transform hover:scale-110 duration-500">
-              <div className="flex items-center gap-4">
-                <div className="bg-emerald-500 p-3 rounded-2xl text-white">
-                  <Activity size={24} />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-emerald-600 uppercase">Tempo de Resposta</p>
-                  <p className="text-xl font-black text-[#0a2619]">Agilidade Máxima</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Imagem Principal da Ambulância em Movimento */}
-            <div className="relative z-10 w-full max-w-md">
-              <img
-                src="/ambulance-green.jpg"
-                alt="Ambulância Green Emergências Médicas"
-                className="w-full h-auto rounded-[3rem] shadow-2xl rotate-3 hover:rotate-0 transition-all duration-700 border-8 border-white object-cover aspect-[4/3]"
-              />
-              {/* Overlay suave para melhorar o contraste com os cards */}
-              <div className="absolute inset-0 bg-emerald-950/10 rounded-[3rem] pointer-events-none"></div>
-            </div>
-
-            {/* Card de Disponibilidade */}
-            <div className="absolute -bottom-10 -right-10 bg-[#0a2619] text-white p-8 rounded-3xl shadow-2xl z-20 border border-emerald-500/30">
-              <div className="flex flex-col items-center">
-                <p className="text-4xl font-black text-emerald-500">24/7</p>
-                <p className="text-[10px] font-bold opacity-70 uppercase tracking-[0.2em] text-center">Atendimento<br />Ininterrupto</p>
-              </div>
-            </div>
-
-            {/* Elemento Decorativo de Círculos */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-emerald-500/5 blur-[100px] -z-10 rounded-full"></div>
-          </div>
-        </div>
-      </div>
-
-      {/* Transição Suave em Onda para a próxima seção */}
-      <div className="absolute bottom-0 left-0 w-full leading-none z-10">
-        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-20">
-          <path d="M0,0 C300,100 900,100 1200,0 V120 H0 Z" fill="#ecfdf5"></path>
-        </svg>
       </div>
     </div>
   );

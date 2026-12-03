@@ -13,10 +13,13 @@ interface NavbarProps {
 const WHATSAPP_URL =
   'https://wa.me/5519998049901?text=Ol%C3%A1!%20Encontrei%20a%20Green%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20ambul%C3%A2ncia.';
 
-const Navbar: React.FC<NavbarProps> = ({ scrolled, navigate, onOpenQuickModal, onOpenEventModal }) => {
+const Navbar: React.FC<NavbarProps> = ({ scrolled, navigate, currentPage, onOpenQuickModal, onOpenEventModal }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<'services' | 'request' | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const isHome = currentPage === 'home';
+  /** No topo da página inicial o cabeçalho fica transparente sobre as ondas, com o logo maior. */
+  const overHero = isHome && !scrolled && !isOpen;
 
   const servicesList: Array<{ name: string; page: Page; id?: string; desc: string }> = [
     { name: 'Ambulâncias', page: 'ambulances', desc: 'Tipos de ambulâncias e remoções' },
@@ -44,23 +47,29 @@ const Navbar: React.FC<NavbarProps> = ({ scrolled, navigate, onOpenQuickModal, o
     <nav
       ref={navRef}
       className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white/95 backdrop-blur-md shadow-md py-3' : 'bg-white/85 backdrop-blur-sm py-4'
+        overHero
+          ? 'bg-transparent py-4'
+          : scrolled
+            ? 'bg-white/95 backdrop-blur-md shadow-md py-3'
+            : 'bg-white/85 backdrop-blur-sm py-4'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className={isHome ? 'px-5 sm:px-8 lg:px-[5.2vw]' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'}>
         <div className="flex justify-between items-center">
           <div className="flex items-center">
             <button onClick={() => handleLinkClick('home')} className="flex items-center space-x-2.5 group">
               <img
                 src="/logo-green.svg"
                 alt="Logo Green Emergências Médicas"
-                className="w-10 h-10 rounded-full shrink-0 shadow-sm group-hover:scale-105 transition-transform"
+                className={`rounded-full shrink-0 shadow-sm group-hover:scale-105 transition-all duration-300 ${
+                  overHero ? 'w-14 h-14 lg:w-10 lg:h-10 xl:w-20 xl:h-20' : 'w-10 h-10'
+                }`}
               />
               <div className="flex flex-col text-left leading-none">
-                <span className="text-lg font-extrabold italic tracking-tight text-[#0a2619]">
+                <span className={`font-extrabold italic tracking-tight text-[#0a2619] ${overHero ? 'text-2xl lg:text-lg xl:text-4xl' : 'text-lg'}`}>
                   Green
                 </span>
-                <span className="text-[11px] font-semibold italic text-emerald-700 tracking-tight">
+                <span className={`font-semibold italic text-emerald-700 tracking-tight whitespace-nowrap ${overHero ? 'text-sm lg:text-[11px] xl:text-xl' : 'text-[11px]'}`}>
                   Emergências Médicas
                 </span>
               </div>
@@ -68,10 +77,12 @@ const Navbar: React.FC<NavbarProps> = ({ scrolled, navigate, onOpenQuickModal, o
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center space-x-6">
+          <div className="hidden lg:flex items-center space-x-4 xl:space-x-6 whitespace-nowrap">
             <button
               onClick={() => handleLinkClick('home')}
-              className="text-sm font-bold transition-colors hover:text-emerald-600 text-emerald-950"
+              className={`text-sm font-bold transition-colors hover:text-emerald-600 py-1 border-b-2 ${
+                isHome ? 'text-emerald-950 border-emerald-600' : 'text-emerald-950 border-transparent'
+              }`}
             >
               Início
             </button>
