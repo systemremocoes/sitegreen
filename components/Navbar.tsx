@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageCircle, Menu, X, Activity, ChevronDown, CalendarPlus, Sparkles, UserCheck } from 'lucide-react';
+import { Phone, Menu, X, Activity, ChevronDown, CalendarPlus, Sparkles, UserCheck } from 'lucide-react';
 import { Page } from '../App';
 
 interface NavbarProps {
@@ -9,9 +9,6 @@ interface NavbarProps {
   onOpenQuickModal?: () => void;
   onOpenEventModal?: () => void;
 }
-
-const WHATSAPP_URL =
-  'https://wa.me/5519998049901?text=Ol%C3%A1!%20Encontrei%20a%20Green%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20ambul%C3%A2ncia.';
 
 const Navbar: React.FC<NavbarProps> = ({ scrolled, navigate, currentPage, onOpenQuickModal, onOpenEventModal }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -195,15 +192,13 @@ const Navbar: React.FC<NavbarProps> = ({ scrolled, navigate, currentPage, onOpen
               Sobre Nós
             </button>
 
-            {/* Cabeçalho: somente número do WhatsApp */}
+            {/* Cabeçalho: telefone da central */}
             <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="tel:1937923947"
               className="flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md shadow-emerald-600/20"
             >
-              <MessageCircle size={17} />
-              <span>(19) 99804-9901</span>
+              <Phone size={17} />
+              <span>(19) 3792-3947</span>
             </a>
           </div>
 
@@ -274,13 +269,11 @@ const Navbar: React.FC<NavbarProps> = ({ scrolled, navigate, currentPage, onOpen
             </button>
 
             <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="tel:1937923947"
               className="flex items-center justify-center space-x-2 bg-emerald-600 text-white px-3 py-3.5 rounded-xl font-bold text-sm mt-4 shadow-md"
             >
-              <MessageCircle size={18} />
-              <span>WhatsApp: (19) 99804-9901</span>
+              <Phone size={18} />
+              <span>Ligar: (19) 3792-3947</span>
             </a>
           </div>
         </div>

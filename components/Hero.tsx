@@ -1,11 +1,14 @@
 import React from 'react';
-import { Phone, Activity, CalendarClock } from 'lucide-react';
+import { MessageCircle, Activity, CalendarClock } from 'lucide-react';
 import { Page } from '../App';
 
 interface HeroProps {
   onNavigate?: (page: Page, serviceId?: string) => void;
   onOpenRequestModal?: () => void;
 }
+
+const WHATSAPP_URL =
+  'https://wa.me/5519998049901?text=Ol%C3%A1!%20Encontrei%20a%20Green%20no%20Google%20e%20gostaria%20de%20um%20or%C3%A7amento%20de%20ambul%C3%A2ncia.';
 
 const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenRequestModal }) => {
   return (
@@ -109,24 +112,28 @@ const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenRequestModal }) => {
             Frota moderna de UTI e Suporte Básico com equipe especializada para atender Limeira e região com excelência.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 whitespace-nowrap">
-            <a
-              href="tel:1937923947"
-              className="flex items-center justify-center gap-3 bg-gradient-to-b from-[#06914a] to-[#00753a] hover:to-[#005f2f] text-white px-8 py-4 rounded-2xl text-lg font-semibold transition-colors shadow-lg shadow-emerald-900/20"
-            >
-              <Phone size={22} fill="currentColor" strokeWidth={0} className="shrink-0" />
-              <span>(19) 3792-3947</span>
-            </a>
-
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 whitespace-nowrap">
             {(onOpenRequestModal || onNavigate) && (
               <button
+                type="button"
                 onClick={() => (onOpenRequestModal ? onOpenRequestModal() : onNavigate?.('schedule'))}
-                className="flex items-center justify-center gap-3 bg-white hover:bg-emerald-50 text-[#003b26] px-8 py-4 rounded-2xl text-lg font-semibold transition-colors shadow-lg shadow-emerald-900/10 border border-emerald-100"
+                className="cta-pulse sm:order-last flex items-center justify-center gap-3 bg-gradient-to-b from-[#06914a] to-[#00753a] hover:to-[#005f2f] text-white px-8 py-5 rounded-2xl text-xl font-bold transition-colors"
               >
-                <CalendarClock size={22} className="text-emerald-600 shrink-0" />
+                <CalendarClock size={26} className="shrink-0" />
                 <span>Solicitar Remoção</span>
               </button>
             )}
+
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp (19) 99804-9901"
+              className="flex items-center justify-center gap-3 bg-white hover:bg-emerald-50 text-[#003b26] px-7 py-4 rounded-2xl text-lg font-semibold transition-colors shadow-lg shadow-emerald-900/10 border border-emerald-200"
+            >
+              <MessageCircle size={22} className="text-emerald-700 shrink-0" />
+              <span>(19) 99804-9901</span>
+            </a>
           </div>
         </div>
       </div>
